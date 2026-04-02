@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Study Planner</title>
+    
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- External Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+<body data-theme="light">
+
+    <!-- ==========================================
+         NAVIGATION BAR
+         ========================================== -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> StudyTrack
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" class="btn-icon">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+    <!-- ==========================================
+         AUTHENTICATION CONTAINER
+         ========================================== -->
+    <main class="auth-container">
+        <div class="glass-card auth-card">
+            
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to continue your progress.</p>
+            </div>
+            
+            <!-- Auth Mode Switcher -->
+            <div class="auth-toggle">
+                <button id="btn-login-tab" class="active">Login</button>
+                <button id="btn-signup-tab">Sign Up</button>
+            </div>
+
+            <!-- Login / Signup Form -->
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" autocomplete="current-password">
+                </div>
+                
+                <button type="submit" id="submit-btn" class="btn-primary">Sign In</button>
+                
+                <!-- Error Validation Label -->
+                <p id="login-error" class="error-message"></p>
+            </form>
+            
+        </div>
+    </main>
+
+    <!-- App Logic Script -->
+    <script src="script.js"></script>
+</body>
+</html>

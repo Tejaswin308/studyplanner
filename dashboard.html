@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Study Planner</title>
+    
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- External Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+<body data-theme="light">
+
+    <!-- ==========================================
+         NAVIGATION BAR
+         ========================================== -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> StudyTrack
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#" id="logout-btn">Logout</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" class="btn-icon">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+    <!-- ==========================================
+         DASHBOARD CORE
+         ========================================== -->
+    <main class="dashboard-layout">
+        
+        <!-- --- HEADER METADATA & STATS --- -->
+        <div class="dashboard-header">
+            <div class="welcome-msg">
+                <h1>Hello, <span id="username-display">Student</span>! 👋</h1>
+                <div class="quote-container mt-2">
+                    <i class="fas fa-quote-left"></i> <span id="daily-quote">Loading quote...</span>
+                </div>
+            </div>
+            
+            <div class="stats-card">
+                <i class="fas fa-fire"></i>
+                <div>
+                    <div>Streak</div>
+                    <div style="font-size: 1.2rem; color: var(--text-primary);">
+                        <span id="streak-count">0</span> Days
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- --- MAIN GRID LAYOUT --- -->
+        <div class="dashboard-grid">
+            
+            <!-- LEFT COLUMN: Learning Roadmaps -->
+            <div class="main-panel">
+                <section class="roadmaps-section glass-card">
+                    <h2><i class="fas fa-map-signs"></i> Your Learning Roadmaps</h2>
+                    
+                    <div id="roadmap-empty-state" style="display: none; text-align: center; color: var(--text-secondary); padding: 1rem 0;">
+                        No progress yet. Start your roadmap!
+                    </div>
+
+                    <div class="roadmap-cards">
+                        <!-- DSA Card -->
+                        <div class="roadmap-card" data-category="dsa">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div>
+                                    <h3 style="font-size: 1.2rem;">Data Structures & Algorithms</h3>
+                                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Arrays, Lists, Trees & more</p>
+                                </div>
+                                <div class="icon"><i class="fas fa-code"></i></div>
+                            </div>
+                            
+                            <div class="progress-container mt-2">
+                                <div class="progress-info">
+                                    <span class="topic-count">0 / 6 Topics</span>
+                                    <span class="progress-text">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aptitude Card -->
+                        <div class="roadmap-card aptitude" data-category="aptitude">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div>
+                                    <h3 style="font-size: 1.2rem;">Aptitude Core</h3>
+                                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Quant, Logical & Verbal</p>
+                                </div>
+                                <div class="icon"><i class="fas fa-brain"></i></div>
+                            </div>
+                            
+                            <div class="progress-container mt-2">
+                                <div class="progress-info">
+                                    <span class="topic-count">0 / 3 Topics</span>
+                                    <span class="progress-text">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="background-color: var(--secondary-color); width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CS Fundamentals Card -->
+                        <div class="roadmap-card cs" data-category="cs">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div>
+                                    <h3 style="font-size: 1.2rem;">CS Fundamentals</h3>
+                                    <p style="color: var(--text-secondary); font-size: 0.9rem;">OS, DBMS, CN & OOP</p>
+                                </div>
+                                <div class="icon"><i class="fas fa-network-wired"></i></div>
+                            </div>
+                            
+                            <div class="progress-container mt-2">
+                                <div class="progress-info">
+                                    <span class="topic-count">0 / 4 Topics</span>
+                                    <span class="progress-text">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="background-color: #eab308; width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN: Task Tracker & Reading List -->
+            <div class="side-panel">
+                
+                <!-- Tracker Component -->
+                <section class="tracker-section glass-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 style="margin: 0;"><i class="fas fa-tasks"></i> Daily Tasks</h2>
+                        <span id="task-counter" style="font-size: 0.85rem; color: var(--text-secondary); background: var(--bg-color); padding: 0.2rem 0.5rem; border-radius: 1rem;">
+                            0/0 Completed
+                        </span>
+                    </div>
+                    
+                    <div class="task-input">
+                        <input type="text" id="new-task" placeholder="Add a new task...">
+                        <button class="btn-primary" id="add-task-btn">Add Task</button>
+                    </div>
+                    
+                    <div id="task-empty-state" style="display: none; text-align: center; color: var(--text-secondary); padding: 1rem 0;">
+                        No tasks yet. Add your first task!
+                    </div>
+
+                    <div class="task-list" id="task-list">
+                        <!-- Tasks dynamically populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Reading Component -->
+                <section class="reading-list-section glass-card">
+                    <h2><i class="fas fa-bookmark"></i> Reading List</h2>
+                    
+                    <div class="resource-input">
+                        <input type="text" id="resource-title" placeholder="Resource Title">
+                        <input type="text" id="resource-url" placeholder="URL (e.g. example.com)">
+                        <button class="btn-secondary" id="add-resource-btn" style="width: 100%;">Add Resource</button>
+                    </div>
+                    
+                    <div class="reading-categories">
+                        <!-- To Read Bucket -->
+                        <div class="category-group">
+                            <h4>To Read</h4>
+                            <div id="to-read-list">
+                                <p class="empty-bucket-msg" style="font-size: 0.85rem; color: var(--text-secondary);">No items to read.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Reading Bucket -->
+                        <div class="category-group">
+                            <h4>Reading</h4>
+                            <div id="reading-list">
+                                <p class="empty-bucket-msg" style="font-size: 0.85rem; color: var(--text-secondary);">No items being read.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Completed Bucket -->
+                        <div class="category-group">
+                            <h4>Completed</h4>
+                            <div id="completed-list">
+                                <p class="empty-bucket-msg" style="font-size: 0.85rem; color: var(--text-secondary);">No completed items.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </section>
+                
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- App Logic Script -->
+    <script src="script.js"></script>
+</body>
+</html>
